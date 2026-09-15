@@ -6,7 +6,9 @@
     <title>Report Safety Observation - Kanooz</title>
     
     <!-- Modern Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
     
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -16,21 +18,22 @@
 
     <style>
         :root {
-            --kcp-indigo: #1e3a8a;
-            --kcp-blue: #2563eb;
-            --kcp-orange: #f97316;
-            --kcp-gradient: linear-gradient(135deg, #1e3a8a, #2563eb, #f97316);
+            --kcp-navy: #2A3478;
+            --kcp-indigo: #2A3478;
+            --kcp-blue: #2A3478;
+            --kcp-terracotta: #C44128;
+            --kcp-gradient: linear-gradient(135deg, #2A3478 0%, #1c245c 45%, #C44128 100%);
         }
 
         body { 
-            font-family: 'Inter', sans-serif; 
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; 
             background-color: #f8fafc; 
             color: #0f172a; 
             margin: 0;
             min-height: 100vh;
         }
         
-        h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif; }
 
         @keyframes kcpGrad {
             0% { background-position: 0% 50%; }
@@ -67,18 +70,35 @@
 
         .input-style { 
             width: 100%; 
-            background: rgba(255, 255, 255, 0.5); 
+            background: #ffffff; 
             border: 1px solid #e2e8f0; 
-            border-radius: 0.75rem; 
+            border-radius: 0.875rem; 
             padding: 0.75rem 1rem; 
             transition: all 0.2s; 
             font-size: 0.875rem;
+            color: #1e293b;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
+        }
+
+        .input-style::placeholder {
+            color: #94a3b8;
         }
 
         .input-style:focus { 
             outline: none; 
-            border-color: #2563eb; 
-            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1); 
+            border-color: #cbd5e1; 
+            box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.04); 
+        }
+
+        select.input-style {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.1rem;
+            padding-right: 2.75rem;
+            cursor: pointer;
         }
 
         @keyframes spin { to { transform: rotate(360deg); } }
@@ -93,17 +113,17 @@
         }
     </style>
 </head>
-<body class="flex flex-col min-h-screen">
-    <!-- Background Watermark -->
-    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-[0.04] flex items-center justify-center">
+<body>
+    <!-- Background Elements -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-[0.05] flex items-center justify-center">
         <img src="https://lh3.googleusercontent.com/d/1oQr4RoR9ON5vK6U_oIN2hW0HdnpEloO8" alt="Watermark" style="width: 600px; max-width: 80vw;">
     </div>
 
     <!-- Header -->
     <header id="mainHeader" class="glass-header">
-        <div class="max-w-7xl mx-auto px-6 class-bg h-20 md:h-24 flex items-center justify-between">
-            <a href="https://kanooz.com/" target="_blank" class="flex items-center gap-4 group">
-                <img src="https://kanooz.com/wp-content/uploads/2026/05/Kanooz-Logo-transparent-png-2048x556.png" alt="Kanooz Logo" class="h-10 md:h-14 transition-transform group-hover:scale-105">
+        <div class="max-w-7xl mx-auto px-6 h-20 md:h-24 flex items-center justify-between">
+            <a href="https://kanooz.com/" target="_blank" class="flex items-center gap-4 group shrink-0" title="Kanooz">
+                <img src="https://kanooz.com/wp-content/uploads/2026/05/KANOOZ-LOGO-2026-transparent-color-2048x331.avif" alt="Kanooz Logo" class="h-8 sm:h-9 md:h-11 w-auto max-w-[160px] sm:max-w-[210px] md:max-w-[260px] object-contain transition-transform group-hover:scale-105 drop-shadow-sm">
             </a>
 
             <div class="absolute left-1/2 -translate-x-1/2">
@@ -116,8 +136,9 @@
                 </div>
             </div>
 
+            <!-- Standalone back button indicator -->
             <div>
-                <a href="https://kanoozcp.github.io/" class="inline-flex items-center gap-1.5 px-3 py-1.5 md:px-4 md:py-2 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 hover:text-blue-600 transition-all rounded-xl text-xs md:text-sm font-bold shadow-sm">
+                <a href="https://kanoozcp.github.io/" class="inline-flex items-center gap-1.5 px-3 py-1.5 md:px-4 md:py-2 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 hover:text-[#2A3478] transition-all rounded-xl text-xs md:text-sm font-bold shadow-sm">
                     <i data-lucide="home" style="width:16px;height:16px"></i>
                     <span>Back to Portal</span>
                 </a>
@@ -125,37 +146,41 @@
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="relative z-10 max-w-4xl mx-auto px-6 py-8 sm:py-12 flex-grow w-full">
-        <div class="mb-8 text-left flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600 shrink-0">
-                <i data-lucide="shield-alert" class="w-6 h-6"></i>
+    <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex-1 w-full">
+        <!-- Page Header as per attached image -->
+        <div class="mb-8 text-left flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-red-50 border border-red-100 flex items-center justify-center text-red-500 shadow-sm shrink-0">
+                <i data-lucide="shield-alert" class="w-7 h-7 text-red-500"></i>
             </div>
             <div>
-                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Report <span class="text-rose-600">Safety Observation</span></h2>
-                <p class="text-slate-500 font-medium text-xs sm:text-sm mt-1">Safety First — Report unsafe acts, conditions, or protective actions.</p>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">
+                    Report <span class="text-red-500" style="color: #EF4444;">Safety Observation</span>
+                </h2>
+                <p class="text-slate-500 font-medium text-xs sm:text-sm mt-1">
+                    Safety First — Report unsafe acts, conditions, or protective actions.
+                </p>
             </div>
         </div>
 
         <!-- Form Container -->
-        <form id="feedbackForm" class="bg-white/70 backdrop-blur-md p-5 sm:p-8 rounded-3xl border border-slate-100 shadow-xl space-y-6">
+        <form id="feedbackForm" class="bg-white rounded-[2rem] border border-slate-150 p-6 sm:p-10 shadow-xl shadow-slate-200/40 space-y-8 relative">
             
             <!-- Section 1: General & Location Info -->
-            <div class="space-y-4">
-                <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
-                    <div class="w-5 h-5 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
-                        <i data-lucide="map-pin" style="width:14px;height:14px"></i>
+            <div class="space-y-5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
                     </div>
-                    <h3 class="text-xs font-black text-slate-700 uppercase tracking-widest">
-                        1. General & Site Location Information
+                    <h3 class="text-xs sm:text-sm font-black text-slate-800 uppercase tracking-wider">
+                        1. GENERAL & SITE LOCATION INFORMATION
                     </h3>
                 </div>
                 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
                     <!-- Date Input -->
                     <div class="space-y-1.5">
-                        <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest block pl-1">
-                            Date (dd-mmm-yy) <span class="text-red-500">*</span>
+                        <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                            DATE (DD-MMM-YY) <span class="text-red-500">*</span>
                         </label>
                         <div class="relative">
                             <input 
@@ -165,49 +190,49 @@
                                 id="dateInput"
                                 class="input-style pr-10" 
                             >
-                            <i data-lucide="calendar" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <i data-lucide="calendar" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                         </div>
-                        <span id="formattedDateLabel" class="text-[10px] text-blue-600 font-semibold pl-1 hidden"></span>
+                        <span id="formattedDateLabel" class="text-[10px] font-semibold pl-1 hidden" style="color: #2A3478;"></span>
                     </div>
 
                     <!-- Time Input -->
                     <div class="space-y-1.5">
-                        <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest block pl-1">
-                            Time (24 Hrs or AM/PM) <span class="text-red-500">*</span>
+                        <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                            TIME (24 HRS OR AM/PM) <span class="text-red-500">*</span>
                         </label>
                         <div class="relative">
                             <input 
                                 type="text" 
                                 name="time" 
                                 required 
-                                class="input-style" 
+                                class="input-style pr-10" 
                                 placeholder="e.g. 14:30 or 02:30 PM" 
                             >
-                            <i data-lucide="clock" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <i data-lucide="clock" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                         </div>
                     </div>
 
                     <!-- Shift select -->
                     <div class="space-y-1.5">
-                        <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest block pl-1">
-                            Shift <span class="text-red-500">*</span>
+                        <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                            SHIFT <span class="text-red-500">*</span>
                         </label>
                         <select
                             name="shift"
                             required
-                            class="input-style bg-white/50 cursor-pointer"
+                            class="input-style"
                         >
-                            <option value="Day">Day</option>
+                            <option value="Day" selected>Day</option>
                             <option value="Night">Night</option>
                         </select>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
                     <!-- Plant -->
                     <div class="space-y-1.5">
-                        <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest block pl-1">
-                            Plant <span class="text-red-500">*</span>
+                        <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                            PLANT <span class="text-red-500">*</span>
                         </label>
                         <input 
                             type="text" 
@@ -220,21 +245,21 @@
 
                     <!-- Cost Center -->
                     <div class="space-y-1.5">
-                        <label class="text-[10px] font-black text-slate-450 uppercase tracking-widest block pl-1">
-                            Cost Center <span class="text-slate-400 text-[8.5px] font-medium italic">(Optional)</span>
+                        <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                            COST CENTER <span class="text-slate-400 text-[10px] font-medium italic lowercase">(optional)</span>
                         </label>
                         <input 
                             type="text" 
                             name="costCenter" 
-                            class="input-style border-slate-200/80" 
+                            class="input-style" 
                             placeholder="e.g. KNZXX-XXXXXX" 
                         >
                     </div>
 
                     <!-- Location -->
                     <div class="space-y-1.5">
-                        <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest block pl-1">
-                            Location <span class="text-red-500">*</span>
+                        <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                            LOCATION <span class="text-red-500">*</span>
                         </label>
                         <input 
                             type="text" 
@@ -248,28 +273,28 @@
             </div>
 
             <!-- Section 2: Safety Classification & Details -->
-            <div class="space-y-4 pt-2">
-                <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
-                    <div class="w-5 h-5 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
-                        <i data-lucide="tag" style="width:14px;height:14px"></i>
+            <div class="space-y-5 pt-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-6 h-6 rounded-full bg-rose-50 text-red-500 flex items-center justify-center shrink-0">
+                        <i data-lucide="tag" class="w-3.5 h-3.5"></i>
                     </div>
-                    <h3 class="text-xs font-black text-slate-700 uppercase tracking-widest">
-                        2. Safety Observation Classification & Specifics
+                    <h3 class="text-xs sm:text-sm font-black text-slate-800 uppercase tracking-wider">
+                        2. SAFETY OBSERVATION CLASSIFICATION & SPECIFICS
                     </h3>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
                     <!-- Observation Type select -->
-                    <div class="space-y-1.5 sm:col-span-1.5">
-                        <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest block pl-1">
-                            Observation Type <span class="text-red-500">*</span>
+                    <div class="space-y-1.5">
+                        <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                            OBSERVATION TYPE <span class="text-red-500">*</span>
                         </label>
                         <select
                             name="observationType"
                             required
-                            class="input-style bg-white/50 cursor-pointer"
+                            class="input-style"
                         >
-                            <option value="Unsafe Act">Unsafe Act</option>
+                            <option value="Unsafe Act" selected>Unsafe Act</option>
                             <option value="Unsafe Condition">Unsafe Condition</option>
                             <option value="Nearmiss">Nearmiss</option>
                             <option value="Incident">Incident</option>
@@ -278,16 +303,16 @@
                     </div>
 
                     <!-- Observation Category select -->
-                    <div class="space-y-1.5 sm:col-span-1.5">
-                        <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest block pl-1">
-                            Observation Category <span class="text-red-500">*</span>
+                    <div class="space-y-1.5">
+                        <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                            OBSERVATION CATEGORY <span class="text-red-500">*</span>
                         </label>
                         <select
                             name="observationCategory"
                             required
-                            class="input-style bg-white/50 cursor-pointer"
+                            class="input-style"
                         >
-                            <option value="Access">Access</option>
+                            <option value="Access" selected>Access</option>
                             <option value="Site & procedures">Site & procedures</option>
                             <option value="Fire Hazards / Hot Work">Fire Hazards / Hot Work</option>
                             <option value="PPE's">PPE's</option>
@@ -311,28 +336,28 @@
 
                     <!-- Criticality Select -->
                     <div class="space-y-1.5">
-                        <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest block pl-1">
-                            Criticality <span class="text-red-500">*</span>
+                        <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                            CRITICALITY <span class="text-red-500">*</span>
                         </label>
                         <select
                             name="criticality"
                             required
                             id="criticalitySelect"
-                            class="input-style bg-white/50 cursor-pointer font-bold text-yellow-500"
+                            class="input-style font-bold text-yellow-500"
                         >
-                            <option value="Critical" class="text-slate-900 font-normal bg-white">Critical</option>
-                            <option value="High" class="text-slate-900 font-normal bg-white">High</option>
-                            <option value="Medium" class="text-slate-900 font-normal bg-white" selected>Medium</option>
-                            <option value="Low" class="text-slate-900 font-normal bg-white">Low</option>
+                            <option value="Critical" class="text-slate-900 font-normal">Critical</option>
+                            <option value="High" class="text-slate-900 font-normal">High</option>
+                            <option value="Medium" class="text-yellow-500 font-bold" selected>Medium</option>
+                            <option value="Low" class="text-slate-900 font-normal">Low</option>
                         </select>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
                     <!-- Target Date -->
                     <div class="space-y-1.5">
-                        <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest block pl-1">
-                            Target Date <span class="text-red-500">*</span>
+                        <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                            TARGET DATE <span class="text-red-500">*</span>
                         </label>
                         <div class="relative">
                             <input 
@@ -342,15 +367,15 @@
                                 id="targetDateInput"
                                 class="input-style pr-10" 
                             >
-                            <i data-lucide="calendar" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <i data-lucide="calendar" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                         </div>
                         <span id="formattedTargetDateLabel" class="text-[10px] text-blue-600 font-semibold pl-1 hidden block"></span>
                     </div>
 
-                    <!-- Remark -->
+                    <!-- Remark (spans 2 columns) -->
                     <div class="space-y-1.5 sm:col-span-2">
-                        <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest block pl-1">
-                            Remark <span class="text-red-500">*</span>
+                        <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                            REMARK <span class="text-red-500">*</span>
                         </label>
                         <input 
                             type="text" 
@@ -364,8 +389,8 @@
 
                 <!-- Observation Detail Textarea -->
                 <div class="space-y-1.5">
-                    <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest block pl-1">
-                        Observation Detail <span class="text-red-500">*</span>
+                    <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                        OBSERVATION DETAIL <span class="text-red-500">*</span>
                     </label>
                     <textarea 
                         name="observationDetail" 
@@ -378,8 +403,8 @@
 
                 <!-- Recommendation Textarea -->
                 <div class="space-y-1.5">
-                    <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest block pl-1">
-                        Recommendation <span class="text-red-500">*</span>
+                    <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                        RECOMMENDATION <span class="text-red-500">*</span>
                     </label>
                     <textarea 
                         name="recommendation" 
@@ -392,131 +417,131 @@
             </div>
 
             <!-- Section 3: Involved Parties, Observers & Supervisors -->
-            <div class="space-y-4 pt-2">
-                <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
-                    <div class="w-5 h-5 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center">
-                        <i data-lucide="user" style="width:14px;height:14px"></i>
+            <div class="space-y-5 pt-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-6 h-6 rounded-full bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="user" class="w-3.5 h-3.5"></i>
                     </div>
-                    <h3 class="text-xs font-black text-slate-700 uppercase tracking-widest">
-                        3. Personnel, Observers & Contact Info
+                    <h3 class="text-xs sm:text-sm font-black text-slate-800 uppercase tracking-wider">
+                        3. PERSONNEL, OBSERVERS & CONTACT INFO
                     </h3>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <!-- Involved Person -->
                     <div class="space-y-1.5">
-                        <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest block pl-1">
-                            Involved Person <span class="text-red-500">*</span>
+                        <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                            INVOLVED PERSON <span class="text-red-500">*</span>
                         </label>
                         <input 
                             type="text" 
                             name="involvedPerson" 
                             required 
                             class="input-style" 
-                            placeholder="Name" 
+                            placeholder="Enter full name of involved person" 
                         >
                     </div>
 
                     <!-- Involved Person Badge No -->
                     <div class="space-y-1.5">
-                        <label class="text-[10px] font-black text-slate-450 uppercase tracking-widest block pl-1">
-                            Involved Person Badge No <span class="text-slate-400 text-[8.5px] font-medium italic">(Optional)</span>
+                        <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                            INVOLVED PERSON BADGE NO <span class="text-slate-400 text-[10px] font-medium italic lowercase">(optional)</span>
                         </label>
                         <input 
                             type="text" 
                             name="involvedPersonBadgeNo" 
-                            class="input-style border-slate-200/80" 
-                            placeholder="e.g. 2XXX, GH-XXX, QV-XXXX etc." 
+                            class="input-style" 
+                            placeholder="e.g. 2109, GH789 or NA" 
                         >
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <!-- Observer -->
                     <div class="space-y-1.5">
-                        <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest block pl-1">
-                            Observer (Your Name) <span class="text-red-500">*</span>
+                        <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                            OBSERVER (YOUR NAME) <span class="text-red-500">*</span>
                         </label>
                         <input 
                             type="text" 
                             name="observer" 
                             required 
                             class="input-style font-medium" 
-                            placeholder="Name" 
+                            placeholder="Enter your registered name" 
                         >
                     </div>
 
                     <!-- Observer Badge No -->
                     <div class="space-y-1.5">
-                        <label class="text-[10px] font-black text-slate-455 uppercase tracking-widest block pl-1">
-                            Observer Badge No <span class="text-slate-400 text-[8.5px] font-medium italic">(Optional)</span>
+                        <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                            OBSERVER BADGE NO <span class="text-slate-400 text-[10px] font-medium italic lowercase">(optional)</span>
                         </label>
                         <input 
                             type="text" 
                             name="observerBadgeNo" 
-                            class="input-style border-slate-200/80" 
-                            placeholder="e.g. 2XXX, GH-XXX, QV-XXXX etc." 
+                            class="input-style" 
+                            placeholder="Your internal badge ID" 
                         >
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
                     <!-- Line Supervisor -->
                     <div class="space-y-1.5">
-                        <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest block pl-1">
-                            Line Supervisor <span class="text-red-500">*</span>
+                        <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                            LINE SUPERVISOR <span class="text-red-500">*</span>
                         </label>
                         <input 
                             type="text" 
                             name="lineSupervisor" 
                             required 
                             class="input-style" 
-                            placeholder="Name" 
+                            placeholder="Enter Supervisor's name" 
                         >
                     </div>
 
                     <!-- Line Supervisor Badge No -->
                     <div class="space-y-1.5">
-                        <label class="text-[10px] font-black text-slate-450 uppercase tracking-widest block pl-1">
-                            Line Supervisor Badge No <span class="text-slate-400 text-[8.5px] font-medium italic">(Optional)</span>
+                        <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                            LINE SUPERVISOR BADGE NO <span class="text-slate-400 text-[10px] font-medium italic lowercase">(optional)</span>
                         </label>
                         <input 
                             type="text" 
                             name="lineSupervisorBadgeNo" 
-                            class="input-style border-slate-200/80" 
-                            placeholder="2XXX, GH-XXX, QV-XXXX etc." 
+                            class="input-style" 
+                            placeholder="Supervisor's badge ID" 
                         >
                     </div>
 
                     <!-- Mobile No/ Email -->
                     <div class="space-y-1.5">
-                        <label class="text-[10px] font-black text-slate-455 uppercase tracking-widest block pl-1">
-                            Mobile No/ Email <span class="text-slate-400 text-[8.5px] font-medium italic">(Optional)</span>
+                        <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                            MOBILE NO/ EMAIL <span class="text-slate-400 text-[10px] font-medium italic lowercase">(optional)</span>
                         </label>
                         <input 
                             type="text" 
                             name="contact" 
-                            class="input-style border-slate-200/80" 
-                            placeholder="e.g. +9665XXXXXXXX / email" 
+                            class="input-style" 
+                            placeholder="e.g. +9665XXXXXXXX / email@domain" 
                         >
                     </div>
                 </div>
             </div>
 
             <!-- Section 4: Safety Officer Verification -->
-            <div class="space-y-4 pt-2 border-t border-slate-100">
-                <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
-                    <div class="w-5 h-5 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
-                        <i data-lucide="shield" style="width:14px;height:14px"></i>
+            <div class="space-y-5 pt-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="shield" class="w-3.5 h-3.5"></i>
                     </div>
-                    <h3 class="text-xs font-black text-slate-700 uppercase tracking-widest">
-                        4. Safety Officer Verification
+                    <h3 class="text-xs sm:text-sm font-black text-slate-800 uppercase tracking-wider">
+                        4. SAFETY OFFICER VERIFICATION
                     </h3>
                 </div>
 
                 <div class="max-w-xs space-y-1.5">
-                    <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest block pl-1">
-                        Authorization Passcode <span class="text-red-500">*</span>
+                    <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                        AUTHORIZATION PASSCODE <span class="text-red-500">*</span>
                     </label>
                     <input 
                         type="password" 
@@ -533,14 +558,14 @@
 
             <!-- Submission and info -->
             <div class="pt-2">
-                <button type="submit" id="submitBtn" class="w-full bg-slate-900 text-white font-black uppercase tracking-widest py-3.5 sm:py-4 rounded-xl flex items-center justify-center gap-3 hover:bg-rose-600 transition-all active:scale-[0.98] shadow-lg cursor-pointer">
-                    <span id="btnText">Submit Report</span>
+                <button type="submit" id="submitBtn" class="w-full bg-slate-900 text-white font-black uppercase tracking-widest py-3.5 sm:py-4 rounded-xl flex items-center justify-center gap-3 hover:bg-[#C44128] transition-all active:scale-[0.98] shadow-lg cursor-pointer">
+                    <span id="btnText">Submit Safety Observation Report</span>
                     <div id="btnSpinner" class="spinner"></div>
                 </button>
                 <div class="flex gap-2 items-start mt-3 bg-slate-50 border border-slate-200/30 text-[10.5px] text-slate-500 rounded-lg p-2.5">
-                    <i data-lucide="info" class="w-3.5 h-3.5 text-blue-500 shrink-0 mt-0.5"></i>
+                    <i data-lucide="info" class="w-3.5 h-3.5 shrink-0 mt-0.5" style="color: #2A3478;"></i>
                     <p>
-                        By submitting this observation form, details are immediately routed to HSE departments for records.
+                        By submitting this observation form, details are immediately routed to the Central Planning and HSE departments to enforce appropriate workplace security controls.
                     </p>
                 </div>
             </div>
@@ -550,8 +575,8 @@
         </form>
     </main>
 
-   <!-- Footer same as previous page -->
-    <footer class="mt-12 border-t border-slate-200/60 bg-white/30 backdrop-blur-3xl relative z-10 w-full">
+    <!-- Reduced Footer -->
+    <footer class="mt-8 border-t border-slate-200/60 bg-white/30 backdrop-blur-3xl relative z-10 w-full">
         <div class="max-w-7xl mx-auto px-6 py-4 md:py-6">
             <div class="flex flex-col md:flex-row items-center justify-between gap-4">
                 
@@ -563,13 +588,13 @@
                     </div>
 
                     <a href="mailto:Info@kanooz.com" class="flex items-center gap-2 group">
-                        <i data-lucide="mail" class="w-3.5 h-3.5 text-blue-500"></i>
-                        <span class="text-slate-600 font-medium text-[11px] group-hover:text-blue-600 transition-colors">Info@kanooz.com</span>
+                        <i data-lucide="mail" class="w-3.5 h-3.5" style="color: #C44128;"></i>
+                        <span class="text-slate-600 font-medium text-[11px] group-hover:text-[#C44128] transition-colors">Info@kanooz.com</span>
                     </a>
 
                     <a href="tel:+96692000043" class="flex items-center gap-2 group">
-                        <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-500"></i>
-                        <span class="text-slate-600 font-medium text-[11px] group-hover:text-emerald-600 transition-colors">+966 92000043</span>
+                        <i data-lucide="phone" class="w-3.5 h-3.5" style="color: #2A3478;"></i>
+                        <span class="text-slate-600 font-medium text-[11px] group-hover:text-[#2A3478] transition-colors">+966 92000043</span>
                     </a>
                 </div>
 
@@ -580,11 +605,11 @@
                             © 2026 Kanooz Central Planning.
                         </p>
                         <span class="text-[8px] font-bold text-slate-300 uppercase tracking-[0.2em] px-2 py-0.5 border border-slate-200 rounded-full select-none">
-                            v1.0.0
+                            v2.0.0
                         </span>
                     </div>
-                    <a href="https://kanoozcp.github.io/kcpra/" target="_blank" rel="noopener noreferrer" class="inline-block">
-                        <img src="https://kanooz.com/wp-content/uploads/2026/05/Kanooz-Logo-transparent-png-2048x556.png" alt="Kanooz" class="h-8 opacity-40 grayscale hover:grayscale-0 transition-opacity">
+                    <a href="https://kanoozcp.github.io/kcpra/" target="_blank" rel="noopener noreferrer" class="inline-block" title="Kanooz">
+                        <img src="https://kanooz.com/wp-content/uploads/2026/05/KANOOZ-LOGO-2026-transparent-color-2048x331.avif" alt="Kanooz" class="h-6 md:h-7 w-auto max-w-[140px] md:max-w-[170px] object-contain opacity-75 hover:opacity-100 transition-opacity">
                     </a>
                 </div>
             </div>
@@ -762,7 +787,7 @@
                 criticalitySelect.classList.add('text-yellow-500');
 
                 setTimeout(() => { 
-                    window.location.href = 'https://kanoozcp.github.io/';
+                    window.location.href = './index.html';
                 }, 3000);
             } catch (err) {
                 errorMsg.classList.remove('hidden');
