@@ -70,14 +70,20 @@
 
         .input-style { 
             width: 100%; 
+            height: 2.75rem;
             background: #ffffff; 
-            border: 1px solid #e2e8f0; 
-            border-radius: 0.875rem; 
-            padding: 0.75rem 1rem; 
-            transition: all 0.2s; 
+            border: 1px solid #d5dde7; 
+            border-radius: 0.75rem; 
+            padding: 0.625rem 0.875rem; 
+            transition: all 0.2s ease; 
             font-size: 0.875rem;
-            color: #1e293b;
-            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
+            line-height: 1.25rem;
+            color: #0f172a;
+            box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.03);
+        }
+
+        .input-style:hover {
+            border-color: #94a3b8;
         }
 
         .input-style::placeholder {
@@ -86,18 +92,49 @@
 
         .input-style:focus { 
             outline: none; 
-            border-color: #cbd5e1; 
-            box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.04); 
+            border-color: #2A3478; 
+            box-shadow: 0 0 0 3px rgba(42, 52, 120, 0.12); 
+        }
+
+        textarea.input-style {
+            height: auto;
+            min-height: 7.25rem;
+            padding: 0.75rem 0.95rem;
+            line-height: 1.55;
+            resize: vertical;
         }
 
         select.input-style {
             appearance: none;
             -webkit-appearance: none;
-            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
             background-repeat: no-repeat;
-            background-position: right 1rem center;
-            background-size: 1.1rem;
-            padding-right: 2.75rem;
+            background-position: right 0.875rem center;
+            background-size: 1rem;
+            padding-right: 2.5rem;
+            cursor: pointer;
+            color: #0f172a;
+        }
+
+        select.input-style option {
+            color: #0f172a;
+            background-color: #ffffff;
+            font-weight: 500;
+        }
+
+        input[type="date"].input-style {
+            padding-right: 2.5rem;
+        }
+
+        input[type="date"].input-style::-webkit-calendar-picker-indicator {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 2.75rem;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            opacity: 0;
             cursor: pointer;
         }
 
@@ -146,14 +183,14 @@
         </div>
     </header>
 
-    <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex-1 w-full">
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 flex-1 w-full">
         <!-- Page Header as per attached image -->
-        <div class="mb-8 text-left flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-red-50 border border-red-100 flex items-center justify-center text-red-500 shadow-sm shrink-0">
+        <div class="mb-7 text-left flex items-center gap-4">
+            <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-red-50 border border-red-100 flex items-center justify-center text-red-500 shadow-sm shrink-0">
                 <i data-lucide="shield-alert" class="w-7 h-7 text-red-500"></i>
             </div>
             <div>
-                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">
+                <h2 class="text-2xl sm:text-3xl lg:text-[2.15rem] font-black text-slate-900 tracking-tight leading-tight">
                     Report <span class="text-red-500" style="color: #EF4444;">Safety Observation</span>
                 </h2>
                 <p class="text-slate-500 font-medium text-xs sm:text-sm mt-1">
@@ -163,22 +200,22 @@
         </div>
 
         <!-- Form Container -->
-        <form id="feedbackForm" class="bg-white rounded-[2rem] border border-slate-150 p-6 sm:p-10 shadow-xl shadow-slate-200/40 space-y-8 relative">
+        <form id="feedbackForm" class="bg-white rounded-[1.75rem] border border-slate-200/80 p-5 sm:p-8 lg:p-10 shadow-xl shadow-slate-200/40 space-y-8 relative">
             
             <!-- Section 1: General & Location Info -->
             <div class="space-y-5">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100">
+                    <div class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
                     </div>
                     <h3 class="text-xs sm:text-sm font-black text-slate-800 uppercase tracking-wider">
-                        1. GENERAL & SITE LOCATION INFORMATION
+                        1. General & Site Location Information
                     </h3>
                 </div>
                 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-x-4 gap-y-5">
                     <!-- Date Input -->
-                    <div class="space-y-1.5">
+                    <div class="space-y-1.5 sm:col-span-5">
                         <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
                             DATE (DD-MMM-YY) <span class="text-red-500">*</span>
                         </label>
@@ -188,15 +225,15 @@
                                 name="date" 
                                 required 
                                 id="dateInput"
-                                class="input-style pr-10" 
+                                class="input-style" 
                             >
                             <i data-lucide="calendar" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                         </div>
-                        <span id="formattedDateLabel" class="text-[10px] font-semibold pl-1 hidden" style="color: #2A3478;"></span>
+                        <span id="formattedDateLabel" class="text-[10.5px] font-semibold pl-1 hidden block" style="color: #2A3478;"></span>
                     </div>
 
                     <!-- Time Input -->
-                    <div class="space-y-1.5">
+                    <div class="space-y-1.5 sm:col-span-4">
                         <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
                             TIME (24 HRS OR AM/PM) <span class="text-red-500">*</span>
                         </label>
@@ -206,14 +243,14 @@
                                 name="time" 
                                 required 
                                 class="input-style pr-10" 
-                                placeholder="e.g. 14:30 or 02:30 PM" 
+                                placeholder="e.g. 14:30 or 02:30PM" 
                             >
                             <i data-lucide="clock" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                         </div>
                     </div>
 
                     <!-- Shift select -->
-                    <div class="space-y-1.5">
+                    <div class="space-y-1.5 sm:col-span-3">
                         <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
                             SHIFT <span class="text-red-500">*</span>
                         </label>
@@ -228,9 +265,9 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-x-4 gap-y-5">
                     <!-- Plant -->
-                    <div class="space-y-1.5">
+                    <div class="space-y-1.5 sm:col-span-4">
                         <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
                             PLANT <span class="text-red-500">*</span>
                         </label>
@@ -244,7 +281,7 @@
                     </div>
 
                     <!-- Cost Center -->
-                    <div class="space-y-1.5">
+                    <div class="space-y-1.5 sm:col-span-3">
                         <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
                             COST CENTER <span class="text-slate-400 text-[10px] font-medium italic lowercase">(optional)</span>
                         </label>
@@ -257,7 +294,7 @@
                     </div>
 
                     <!-- Location -->
-                    <div class="space-y-1.5">
+                    <div class="space-y-1.5 sm:col-span-5">
                         <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
                             LOCATION <span class="text-red-500">*</span>
                         </label>
@@ -266,7 +303,7 @@
                             name="location" 
                             required 
                             class="input-style" 
-                            placeholder="Specific Area/Unit" 
+                            placeholder="Specific Area / Unit" 
                         >
                     </div>
                 </div>
@@ -274,18 +311,18 @@
 
             <!-- Section 2: Safety Classification & Details -->
             <div class="space-y-5 pt-2">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-6 h-6 rounded-full bg-rose-50 text-red-500 flex items-center justify-center shrink-0">
-                        <i data-lucide="tag" class="w-3.5 h-3.5"></i>
+                <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100">
+                    <div class="w-7 h-7 rounded-lg bg-rose-50 text-red-500 flex items-center justify-center shrink-0">
+                        <i data-lucide="tag" class="w-4 h-4"></i>
                     </div>
                     <h3 class="text-xs sm:text-sm font-black text-slate-800 uppercase tracking-wider">
-                        2. SAFETY OBSERVATION CLASSIFICATION & SPECIFICS
+                        2. Safety Observation Classification & Specifics
                     </h3>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-x-4 gap-y-5">
                     <!-- Observation Type select -->
-                    <div class="space-y-1.5">
+                    <div class="space-y-1.5 sm:col-span-4">
                         <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
                             OBSERVATION TYPE <span class="text-red-500">*</span>
                         </label>
@@ -303,7 +340,7 @@
                     </div>
 
                     <!-- Observation Category select -->
-                    <div class="space-y-1.5">
+                    <div class="space-y-1.5 sm:col-span-5">
                         <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
                             OBSERVATION CATEGORY <span class="text-red-500">*</span>
                         </label>
@@ -335,27 +372,30 @@
                     </div>
 
                     <!-- Criticality Select -->
-                    <div class="space-y-1.5">
+                    <div class="space-y-1.5 sm:col-span-3">
                         <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
                             CRITICALITY <span class="text-red-500">*</span>
                         </label>
-                        <select
-                            name="criticality"
-                            required
-                            id="criticalitySelect"
-                            class="input-style font-bold text-yellow-500"
-                        >
-                            <option value="Critical" class="text-slate-900 font-normal">Critical</option>
-                            <option value="High" class="text-slate-900 font-normal">High</option>
-                            <option value="Medium" class="text-yellow-500 font-bold" selected>Medium</option>
-                            <option value="Low" class="text-slate-900 font-normal">Low</option>
-                        </select>
+                        <div class="relative">
+                            <span id="criticalityDot" class="w-2.5 h-2.5 rounded-full bg-amber-500 ring-4 ring-amber-100 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none transition-colors"></span>
+                            <select
+                                name="criticality"
+                                required
+                                id="criticalitySelect"
+                                class="input-style font-semibold text-slate-900 pl-9"
+                            >
+                                <option value="Critical">Critical</option>
+                                <option value="High">High</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-x-4 gap-y-5">
                     <!-- Target Date -->
-                    <div class="space-y-1.5">
+                    <div class="space-y-1.5 sm:col-span-4">
                         <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
                             TARGET DATE <span class="text-red-500">*</span>
                         </label>
@@ -365,15 +405,15 @@
                                 name="targetDate" 
                                 required 
                                 id="targetDateInput"
-                                class="input-style pr-10" 
+                                class="input-style" 
                             >
                             <i data-lucide="calendar" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                         </div>
-                        <span id="formattedTargetDateLabel" class="text-[10px] text-blue-600 font-semibold pl-1 hidden block"></span>
+                        <span id="formattedTargetDateLabel" class="text-[10.5px] font-semibold pl-1 hidden block" style="color: #2A3478;"></span>
                     </div>
 
-                    <!-- Remark (spans 2 columns) -->
-                    <div class="space-y-1.5 sm:col-span-2">
+                    <!-- Remark (spans 8 columns) -->
+                    <div class="space-y-1.5 sm:col-span-8">
                         <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
                             REMARK <span class="text-red-500">*</span>
                         </label>
@@ -395,8 +435,8 @@
                     <textarea 
                         name="observationDetail" 
                         required 
-                        rows="3" 
-                        class="input-style resize-none" 
+                        rows="4" 
+                        class="input-style" 
                         placeholder="Describe the unsafe act, near miss, unsafe condition, or positive observation in clear, precise detail..." 
                     ></textarea>
                 </div>
@@ -409,8 +449,8 @@
                     <textarea 
                         name="recommendation" 
                         required 
-                        rows="3" 
-                        class="input-style resize-none" 
+                        rows="4" 
+                        class="input-style" 
                         placeholder="Submit protective measures, safety actions, or critical suggestions to remedy the issue..." 
                     ></textarea>
                 </div>
@@ -418,18 +458,18 @@
 
             <!-- Section 3: Involved Parties, Observers & Supervisors -->
             <div class="space-y-5 pt-2">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-6 h-6 rounded-full bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
-                        <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100">
+                    <div class="w-7 h-7 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="user" class="w-4 h-4"></i>
                     </div>
                     <h3 class="text-xs sm:text-sm font-black text-slate-800 uppercase tracking-wider">
-                        3. PERSONNEL, OBSERVERS & CONTACT INFO
+                        3. Personnel, Observers & Contact Info
                     </h3>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-x-4 gap-y-5">
                     <!-- Involved Person -->
-                    <div class="space-y-1.5">
+                    <div class="space-y-1.5 sm:col-span-8">
                         <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
                             INVOLVED PERSON <span class="text-red-500">*</span>
                         </label>
@@ -443,22 +483,22 @@
                     </div>
 
                     <!-- Involved Person Badge No -->
-                    <div class="space-y-1.5">
+                    <div class="space-y-1.5 sm:col-span-4">
                         <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
-                            INVOLVED PERSON BADGE NO <span class="text-slate-400 text-[10px] font-medium italic lowercase">(optional)</span>
+                            BADGE NO <span class="text-slate-400 text-[10px] font-medium italic lowercase">(optional)</span>
                         </label>
                         <input 
                             type="text" 
                             name="involvedPersonBadgeNo" 
                             class="input-style" 
-                            placeholder="e.g. 2109, GH789 or NA" 
+                            placeholder="e.g. 2109, GH-789 or NA" 
                         >
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-x-4 gap-y-5">
                     <!-- Observer -->
-                    <div class="space-y-1.5">
+                    <div class="space-y-1.5 sm:col-span-5">
                         <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
                             OBSERVER (YOUR NAME) <span class="text-red-500">*</span>
                         </label>
@@ -472,22 +512,35 @@
                     </div>
 
                     <!-- Observer Badge No -->
-                    <div class="space-y-1.5">
+                    <div class="space-y-1.5 sm:col-span-3">
                         <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
-                            OBSERVER BADGE NO <span class="text-slate-400 text-[10px] font-medium italic lowercase">(optional)</span>
+                            BADGE NO <span class="text-slate-400 text-[10px] font-medium italic lowercase">(optional)</span>
                         </label>
                         <input 
                             type="text" 
                             name="observerBadgeNo" 
                             class="input-style" 
-                            placeholder="Your internal badge ID" 
+                            placeholder="Internal badge ID" 
+                        >
+                    </div>
+
+                    <!-- Mobile No/ Email -->
+                    <div class="space-y-1.5 sm:col-span-4">
+                        <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
+                            MOBILE NO / EMAIL <span class="text-slate-400 text-[10px] font-medium italic lowercase">(optional)</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            name="contact" 
+                            class="input-style" 
+                            placeholder="+966-5XXXXXXXX/ email" 
                         >
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-x-4 gap-y-5">
                     <!-- Line Supervisor -->
-                    <div class="space-y-1.5">
+                    <div class="space-y-1.5 sm:col-span-8">
                         <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
                             LINE SUPERVISOR <span class="text-red-500">*</span>
                         </label>
@@ -496,14 +549,14 @@
                             name="lineSupervisor" 
                             required 
                             class="input-style" 
-                            placeholder="Enter Supervisor's name" 
+                            placeholder="Enter supervisor's full name" 
                         >
                     </div>
 
                     <!-- Line Supervisor Badge No -->
-                    <div class="space-y-1.5">
+                    <div class="space-y-1.5 sm:col-span-4">
                         <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
-                            LINE SUPERVISOR BADGE NO <span class="text-slate-400 text-[10px] font-medium italic lowercase">(optional)</span>
+                            BADGE NO <span class="text-slate-400 text-[10px] font-medium italic lowercase">(optional)</span>
                         </label>
                         <input 
                             type="text" 
@@ -512,48 +565,42 @@
                             placeholder="Supervisor's badge ID" 
                         >
                     </div>
-
-                    <!-- Mobile No/ Email -->
-                    <div class="space-y-1.5">
-                        <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
-                            MOBILE NO/ EMAIL <span class="text-slate-400 text-[10px] font-medium italic lowercase">(optional)</span>
-                        </label>
-                        <input 
-                            type="text" 
-                            name="contact" 
-                            class="input-style" 
-                            placeholder="e.g. +9665XXXXXXXX / email@domain" 
-                        >
-                    </div>
                 </div>
             </div>
 
             <!-- Section 4: Safety Officer Verification -->
-            <div class="space-y-5 pt-2">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
-                        <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+            <div class="space-y-4 pt-2">
+                <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100">
+                    <div class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="shield" class="w-4 h-4"></i>
                     </div>
                     <h3 class="text-xs sm:text-sm font-black text-slate-800 uppercase tracking-wider">
-                        4. SAFETY OFFICER VERIFICATION
+                        4. Safety Officer Verification
                     </h3>
                 </div>
 
-                <div class="max-w-xs space-y-1.5">
-                    <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block pl-0.5">
-                        AUTHORIZATION PASSCODE <span class="text-red-500">*</span>
-                    </label>
-                    <input 
-                        type="password" 
-                        name="passcode" 
-                        required 
-                        id="passcodeInput"
-                        class="input-style tracking-widest font-mono text-center" 
-                        placeholder="••••"
-                        maxlength="6"
-                    >
-                    <span id="passcodeErrorLabel" class="text-[10.5px] text-red-500 font-bold pl-1 hidden block">✕ Access Denied: Incorrect safety officer passcode</span>
+                <div class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <label for="passcodeInput" class="text-[11px] font-bold text-slate-700 uppercase tracking-wider block">
+                            AUTHORIZATION PASSCODE <span class="text-red-500">*</span>
+                        </label>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            Enter the authorized HSE passcode to submit this observation report.
+                        </p>
+                    </div>
+                    <div class="w-full sm:w-48 shrink-0">
+                        <input 
+                            type="password" 
+                            name="passcode" 
+                            required 
+                            id="passcodeInput"
+                            class="input-style tracking-[0.35em] font-mono text-center text-base font-bold" 
+                            placeholder="••••"
+                            maxlength="6"
+                        >
+                    </div>
                 </div>
+                <span id="passcodeErrorLabel" class="text-[11px] text-red-600 font-bold pl-1 hidden block">✕ Access Denied: Incorrect safety officer passcode</span>
             </div>
 
             <!-- Submission and info -->
@@ -602,7 +649,7 @@
                 <div class="flex items-center gap-6">
                     <div class="flex items-center gap-3">
                         <p class="text-slate-400 text-[10px] font-medium select-none">
-                            © 2026 Kanooz Central Planning.
+                            © 2027 Kanooz Central Planning.
                         </p>
                         <span class="text-[8px] font-bold text-slate-300 uppercase tracking-[0.2em] px-2 py-0.5 border border-slate-200 rounded-full select-none">
                             v2.0.0
@@ -656,20 +703,22 @@
             }
         });
 
-        // Color shift for Criticality select
+        // Severity indicator dot for Criticality select (keeps dropdown text dark & readable)
         const criticalitySelect = document.getElementById('criticalitySelect');
+        const criticalityDot = document.getElementById('criticalityDot');
+        const criticalityStyles = {
+            Critical: ['bg-red-600', 'ring-red-100'],
+            High: ['bg-orange-500', 'ring-orange-100'],
+            Medium: ['bg-amber-500', 'ring-amber-100'],
+            Low: ['bg-emerald-500', 'ring-emerald-100'],
+        };
+        function updateCriticalityDot(val) {
+            criticalityDot.className = 'w-2.5 h-2.5 rounded-full ring-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none transition-colors';
+            const classes = criticalityStyles[val] || criticalityStyles.Medium;
+            criticalityDot.classList.add(...classes);
+        }
         criticalitySelect.addEventListener('change', (e) => {
-            const val = e.target.value;
-            criticalitySelect.classList.remove('text-red-600', 'text-orange-500', 'text-yellow-500', 'text-green-600');
-            if (val === 'Critical') {
-                criticalitySelect.classList.add('text-red-600');
-            } else if (val === 'High') {
-                criticalitySelect.classList.add('text-orange-500');
-            } else if (val === 'Medium') {
-                criticalitySelect.classList.add('text-yellow-500');
-            } else if (val === 'Low') {
-                criticalitySelect.classList.add('text-green-600');
-            }
+            updateCriticalityDot(e.target.value);
         });
 
         document.getElementById('feedbackForm').addEventListener('submit', async (e) => {
@@ -783,8 +832,7 @@
                 formattedDateLabel.classList.add('hidden');
                 formattedTargetDateLabel.classList.add('hidden');
                 passcodeErrorLabel.classList.add('hidden');
-                criticalitySelect.classList.remove('text-red-600', 'text-orange-500', 'text-green-600','text-yellow-500');
-                criticalitySelect.classList.add('text-yellow-500');
+                updateCriticalityDot('Medium');
 
                 setTimeout(() => { 
                     window.location.href = './index.html';
@@ -819,412 +867,7 @@
             lastScroll = currentScroll;
         });
     </script>
-    <script>
-(function() {
-  if (window.__kanooz_assistant_initialized__) return;
-  window.__kanooz_assistant_initialized__ = true;
-
-  var KANOOZ_LOGO = "https://lh3.googleusercontent.com/d/1oQr4RoR9ON5vK6U_oIN2hW0HdnpEloO8";
-  var API_ENDPOINT = "https://ais-dev-3qyom2to6vi7ylsnna5bbr-307467376745.europe-west3.run.app/api/chat";
-  var STORAGE_KEY = "kanooz_assistant_history_v1";
-
-  // Inject CSS styles
-  var style = document.createElement("style");
-  style.textContent = `
-    #kanooz-assistant-container {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 999999;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-    .kanooz-window {
-      position: absolute;
-      bottom: 66px;
-      right: 0;
-      width: 335px;
-      max-width: calc(100vw - 28px);
-      height: 450px;
-      max-height: calc(100vh - 90px);
-      background: rgba(255, 255, 255, 0.84) !important;
-      backdrop-filter: blur(20px) saturate(180%) !important;
-      -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
-      box-shadow: 0 20px 45px -10px rgba(42, 52, 120, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.8) inset, 0 0 0 1px rgba(42, 52, 120, 0.12);
-      border-radius: 20px;
-      overflow: hidden;
-      display: none;
-      flex-direction: column;
-      transform-origin: bottom right;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .kanooz-window.active {
-      display: flex !important;
-    }
-    .kanooz-header {
-      background: linear-gradient(135deg, rgba(28, 36, 92, 0.95), rgba(42, 52, 120, 0.9));
-      color: white;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      shrink: 0;
-    }
-    .kanooz-messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px;
-      background: rgba(248, 250, 252, 0.6);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .kanooz-bubble-bot {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      border-radius: 14px 14px 14px 3px;
-      padding: 10px 12px;
-      font-size: 11px;
-      line-height: 1.5;
-      color: #1e293b;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-      max-width: 90%;
-    }
-    .kanooz-bubble-bot a {
-      color: #2A3478;
-      font-weight: 700;
-      text-decoration: underline;
-    }
-    .kanooz-bubble-user {
-      background: #2A3478;
-      color: white;
-      border-radius: 14px 14px 3px 14px;
-      padding: 10px 12px;
-      font-size: 11px;
-      line-height: 1.5;
-      align-self: flex-end;
-      max-width: 85%;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
-    }
-    .kanooz-chips {
-      background: rgba(255, 255, 255, 0.75);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid rgba(226, 232, 240, 0.8);
-      padding: 6px 10px;
-      display: flex;
-      gap: 5px;
-      overflow-x: auto;
-      white-space: nowrap;
-    }
-    .kanooz-chip-btn {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 10px;
-      font-weight: 600;
-      color: #334155;
-      cursor: pointer;
-    }
-    .kanooz-chip-btn:hover {
-      background: #eef2ff;
-      color: #2A3478;
-    }
-    .kanooz-input-bar {
-      padding: 8px 10px;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid rgba(226, 232, 240, 0.8);
-      display: flex;
-      gap: 6px;
-    }
-    .kanooz-input {
-      flex: 1;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 11px;
-      outline: none;
-      background: rgba(255, 255, 255, 0.95);
-    }
-    .kanooz-send-btn {
-      background: #2A3478;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      padding: 0 12px;
-      font-size: 11px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .kanooz-launcher-btn {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid rgba(203, 213, 225, 0.9);
-      box-shadow: 0 10px 25px -5px rgba(42, 52, 120, 0.25);
-      backdrop-filter: blur(10px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.2s;
-    }
-    .kanooz-launcher-btn:hover {
-      transform: scale(1.05);
-    }
-    .kanooz-badge {
-      position: absolute;
-      top: -3px;
-      right: -3px;
-      width: 14px;
-      height: 14px;
-      background: #C44128;
-      color: white;
-      border: 2px solid white;
-      border-radius: 50%;
-      font-size: 8px;
-      font-weight: bold;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-  `;
-  document.head.appendChild(style);
-
-  // Knowledge fallback engine
-  function getFallback(query) {
-    var q = query.toLowerCase();
-    if (q.includes("about") || q.includes("company") || q.includes("service") || q.includes("kanooz.com") || q.includes("who is") || q.includes("specializ")) {
-      return "<strong>About Kanooz:</strong><br>Kanooz is a premier industrial services provider specializing in <strong>Mechanical Maintenance, Chemical Cleaning, Catalyst Replacement, and Tank Maintenance</strong>.<br><br>With decades of experience, we have successfully executed several shutdowns, turnarounds, and maintenance projects for leading refineries, petrochemical, mining plants, and industrial facilities.<br><br>For more details visit: <a href='https://kanooz.com/' target='_blank'>kanooz.com</a>";
-    }
-    if (q.includes("dept") || q.includes("invoice")) {
-      return "<strong>Department Updates & Invoicing:</strong><br>Submit updates and track invoices at: <a href='https://kanoozcp.github.io/departmentupdate/' target='_blank'>Department Updates Portal</a>";
-    }
-    if (q.includes("dashboard")) {
-      return "<strong>Executive Dashboard:</strong><br>View manpower, equipment, and project dashboards at: <a href='https://kanoozcp.github.io/dashboard/' target='_blank'>Central Planning Dashboard</a>";
-    }
-    if (q.includes("format") || q.includes("form") || q.includes("std")) {
-      return "<strong>Standard Formats & Forms:</strong><br>Download operational templates at: <a href='https://kanoozcp.github.io/stdformat/' target='_blank'>Standard Formats Library</a>";
-    }
-    if (q.includes("safety") || q.includes("observation")) {
-      return "<strong>Safety Observations:</strong><br>Report unsafe conditions or near misses at: <a href='https://kanoozcp.github.io/safety/' target='_blank'>Safety Observation Portal</a>";
-    }
-    return "<strong>Kanooz Assistant:</strong><br>• <a href='https://kanooz.com/' target='_blank'>kanooz.com</a><br>• <a href='https://kanoozcp.github.io/dashboard/' target='_blank'>Executive Dashboard</a><br>• <a href='https://kanoozcp.github.io/departmentupdate/' target='_blank'>Department Updates</a><br>• <a href='https://kanoozcp.github.io/stdformat/' target='_blank'>Standard Formats</a><br>• <a href='https://kanoozcp.github.io/safety/' target='_blank'>Safety Reporting</a>";
-  }
-
-  function formatText(t) {
-    return t
-      .replace(/^### (.*$)/gim, '<strong style="display:block;color:#2A3478;font-size:12px;margin-bottom:4px;">$1</strong>')
-      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
-      .replace(/\n/g, '<br>');
-  }
-
-  // Storage helpers
-  function loadHistory() {
-    try {
-      var saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        var parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
-      }
-    } catch(e) {}
-    return [];
-  }
-
-  function saveHistory(history) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
-    } catch(e) {}
-  }
-
-  var chatHistory = loadHistory();
-
-  var root = document.createElement("div");
-  root.id = "kanooz-assistant-container";
-  root.innerHTML = `
-    <div id="kanooz-win" class="kanooz-window">
-      <div class="kanooz-header">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <img src="${KANOOZ_LOGO}" style="width:24px;height:24px;object-fit:contain;background:white;border-radius:6px;padding:2px;" />
-          <div>
-            <div style="font-size:12px;font-weight:bold;">Kanooz Assistant</div>
-            <div style="font-size:9px;opacity:0.8;">Active • Persistent Memory</div>
-          </div>
-        </div>
-        <div style="display:flex;gap:3px;align-items:center;">
-          <button id="kanooz-clr-btn" title="Clear memory" style="background:none;border:none;color:white;font-size:12px;cursor:pointer;padding:2px 5px;opacity:0.8;">🗑️</button>
-          <button id="kanooz-min-btn" title="Minimize" style="background:none;border:none;color:white;font-size:14px;cursor:pointer;padding:2px 6px;">−</button>
-          <button id="kanooz-close-btn" title="Close" style="background:none;border:none;color:white;font-size:14px;cursor:pointer;padding:2px 6px;">✕</button>
-        </div>
-      </div>
-      <div id="kanooz-msgs" class="kanooz-messages"></div>
-      <div class="kanooz-chips">
-        <button class="kanooz-chip-btn" data-q="About Kanooz">About Kanooz</button>
-        <button class="kanooz-chip-btn" data-q="Department updates">Department Updates</button>
-        <button class="kanooz-chip-btn" data-q="Executive Dashboard">Dashboard</button>
-        <button class="kanooz-chip-btn" data-q="Standard Formats">Standard Formats</button>
-        <button class="kanooz-chip-btn" data-q="Report safety observation">Safety</button>
-      </div>
-      <div class="kanooz-input-bar">
-        <input id="kanooz-inp" class="kanooz-input" placeholder="Ask Kanooz Assistant..." />
-        <button id="kanooz-snd" class="kanooz-send-btn">Ask</button>
-      </div>
-    </div>
-
-    <button id="kanooz-btn" class="kanooz-launcher-btn" title="Kanooz Assistant">
-      <span id="kanooz-badge" class="kanooz-badge">1</span>
-      <img id="kanooz-open-img" src="${KANOOZ_LOGO}" style="width:34px;height:34px;object-fit:contain;" />
-      <span id="kanooz-close-icon" style="display:none;font-size:20px;color:#2A3478;font-weight:bold;">✕</span>
-    </button>
-  `;
-  document.body.appendChild(root);
-
-  var win = document.getElementById("kanooz-win");
-  var btn = document.getElementById("kanooz-btn");
-  var openImg = document.getElementById("kanooz-open-img");
-  var closeIcon = document.getElementById("kanooz-close-icon");
-  var badge = document.getElementById("kanooz-badge");
-  var inp = document.getElementById("kanooz-inp");
-  var snd = document.getElementById("kanooz-snd");
-  var msgs = document.getElementById("kanooz-msgs");
-  var minBtn = document.getElementById("kanooz-min-btn");
-  var closeBtn = document.getElementById("kanooz-close-btn");
-  var clrBtn = document.getElementById("kanooz-clr-btn");
-  var isOpen = false;
-
-  function renderWelcome() {
-    msgs.innerHTML = `
-      <div style="display:flex;gap:6px;align-items:flex-start;">
-        <img src="${KANOOZ_LOGO}" style="width:20px;height:20px;object-fit:contain;background:white;border-radius:4px;padding:1px;border:1px solid #cbd5e1;" />
-        <div class="kanooz-bubble-bot">
-          <strong>Welcome to Kanooz Assistant</strong><br>
-          Ask any question about Kanooz services, live dashboard, department updates, standard forms, or safety.
-        </div>
-      </div>
-    `;
-  }
-
-  function renderHistory() {
-    if (!chatHistory || chatHistory.length === 0) {
-      renderWelcome();
-      return;
-    }
-    msgs.innerHTML = "";
-    chatHistory.forEach(function(m) {
-      if (m.role === "user") {
-        var userDiv = document.createElement("div");
-        userDiv.className = "kanooz-bubble-user";
-        userDiv.textContent = m.content;
-        msgs.appendChild(userDiv);
-      } else {
-        var botDiv = document.createElement("div");
-        botDiv.style.display = "flex";
-        botDiv.style.gap = "6px";
-        botDiv.style.alignItems = "flex-start";
-        botDiv.innerHTML = `
-          <img src="${KANOOZ_LOGO}" style="width:20px;height:20px;object-fit:contain;background:white;border-radius:4px;padding:1px;border:1px solid #cbd5e1;" />
-          <div class="kanooz-bubble-bot">${formatText(m.content)}</div>
-        `;
-        msgs.appendChild(botDiv);
-      }
-    });
-    msgs.scrollTop = msgs.scrollHeight;
-  }
-
-  renderHistory();
-
-  function toggle(show) {
-    isOpen = typeof show === "boolean" ? show : !isOpen;
-    if (isOpen) {
-      win.classList.add("active");
-      openImg.style.display = "none";
-      closeIcon.style.display = "block";
-      if (badge) badge.style.display = "none";
-      setTimeout(function() { inp.focus(); msgs.scrollTop = msgs.scrollHeight; }, 100);
-    } else {
-      win.classList.remove("active");
-      openImg.style.display = "block";
-      closeIcon.style.display = "none";
-    }
-  }
-
-  btn.addEventListener("click", function(e) { e.stopPropagation(); toggle(); });
-  minBtn.addEventListener("click", function(e) { e.stopPropagation(); toggle(false); });
-  closeBtn.addEventListener("click", function(e) { e.stopPropagation(); toggle(false); });
-
-  clrBtn.addEventListener("click", function(e) {
-    e.stopPropagation();
-    chatHistory = [];
-    try { localStorage.removeItem(STORAGE_KEY); } catch(err) {}
-    renderWelcome();
-  });
-
-  document.addEventListener("click", function(e) {
-    if (isOpen && !root.contains(e.target)) toggle(false);
-  });
-
-  async function send(query) {
-    var txt = query || inp.value.trim();
-    if (!txt) return;
-    inp.value = "";
-
-    var userDiv = document.createElement("div");
-    userDiv.className = "kanooz-bubble-user";
-    userDiv.textContent = txt;
-    msgs.appendChild(userDiv);
-    msgs.scrollTop = msgs.scrollHeight;
-
-    chatHistory.push({ role: "user", content: txt });
-    saveHistory(chatHistory);
-
-    var botWrapper = document.createElement("div");
-    botWrapper.style.display = "flex";
-    botWrapper.style.gap = "6px";
-    botWrapper.style.alignItems = "flex-start";
-    botWrapper.innerHTML = `
-      <img src="${KANOOZ_LOGO}" style="width:20px;height:20px;object-fit:contain;background:white;border-radius:4px;padding:1px;border:1px solid #cbd5e1;" />
-      <div class="kanooz-bubble-bot">Analyzing...</div>
-    `;
-    msgs.appendChild(botWrapper);
-    msgs.scrollTop = msgs.scrollHeight;
-
-    var answer = "";
-    try {
-      var res = await fetch(API_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: txt, history: chatHistory.slice(-4) })
-      });
-      if (res.ok) {
-        var data = await res.json();
-        answer = data.reply || getFallback(txt);
-      } else {
-        answer = getFallback(txt);
-      }
-    } catch(err) {
-      answer = getFallback(txt);
-    }
-
-    botWrapper.querySelector(".kanooz-bubble-bot").innerHTML = formatText(answer);
-    msgs.scrollTop = msgs.scrollHeight;
-
-    chatHistory.push({ role: "assistant", content: answer });
-    saveHistory(chatHistory);
-  }
-
-  snd.addEventListener("click", function() { send(); });
-  inp.addEventListener("keydown", function(e) { if (e.key === "Enter") send(); });
-
-  root.querySelectorAll(".kanooz-chip-btn").forEach(function(chip) {
-    chip.addEventListener("click", function() {
-      send(chip.getAttribute("data-q"));
-    });
-  });
-})();
-</script>
+    <!-- Kanooz AI Assistant -->
+    <script src="./kanooz-ai-assistant.js"></script>
 </body>
 </html>
